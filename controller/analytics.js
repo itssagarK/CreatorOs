@@ -6,7 +6,7 @@ const { fetchInstagramAnalytics } = require("../utils/instagramApi");
 
 const verifyCreatorOwnership = async (creatorId, userId) => {
     const creator = await Creator.findById(creatorId);
-    if (!creator) return false;
+    if (!creator || !creator.userId || !userId) return false;
     return creator.userId.toString() === userId.toString();
 };
 
@@ -65,7 +65,7 @@ const triggerRefresh = asyncHandler(async (req, res) => {
         return res.status(404).json({ success: false, message: "Creator not found" });
     }
 
-    if (creator.userId.toString() !== req.user.id) {
+    if (creator.userId?.toString() !== req.user?.id) {
         return res.status(403).json({ success: false, message: "Unauthorized access to creator analytics" });
     }
 
