@@ -21,9 +21,9 @@ function buildAccountViewModel(userDoc, fallbackUser) {
     .join('') || 'CR';
 
   return {
-    id: fallbackUser.id,
+    id: userDoc?._id || userDoc?.id || fallbackUser?.id || null,
     name,
-    email: userDoc?.email || '',
+    email: userDoc?.email || fallbackUser?.email || '',
     initials,
   };
 }
